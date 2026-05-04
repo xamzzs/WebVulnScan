@@ -1,0 +1,107 @@
+{% extends "webscan/base.html" %}
+
+{% block title %}Scan Results - WVSS{% endblock %}
+{% block topbar_title %}SCAN REPORT{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <a href="{% url 'webscan:history' %}" class="text-muted"><i class="bi bi-arrow-left"></i></a>
+            <h2 class="mb-0">Scan Report: SCN-1043</h2>
+        </div>
+        <p class="text-muted mb-0">Detailed vulnerability assessment findings.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <button id="btn-export-csv" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i> CSV</button>
+        <button id="btn-export-pdf" class="btn btn-primary btn-sm"><i class="bi bi-file-pdf me-1"></i> Export PDF</button>
+    </div>
+</div>
+
+<!-- Overview Banner -->
+<div class="card border-start border-danger border-4 mb-4">
+    <div class="card-body">
+        <div class="row text-center text-md-start">
+            <div class="col-md-2 mb-3 mb-md-0">
+                <div class="form-label">Target</div>
+                <div class="font-monospace small">example.com</div>
+            </div>
+            <div class="col-md-3 mb-3 mb-md-0">
+                <div class="form-label">Date</div>
+                <div class="small">2026-04-05 14:30</div>
+            </div>
+            <div class="col-md-2 mb-3 mb-md-0">
+                <div class="form-label">Duration</div>
+                <div class="font-monospace small">00:04:23</div>
+            </div>
+            <div class="col-md-2 mb-3 mb-md-0">
+                <div class="form-label">Status</div>
+                <div class="small text-success"><i class="bi bi-check-circle me-1"></i> Completed</div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-label">Risk Score</div>
+                <div class="font-heading text-danger fs-5 fw-bold">HIGH (8.5)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Findings Table -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0 fs-6">Detailed Findings</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Vulnerability Type</th>
+                    <th>Affected Area</th>
+                    <th>Severity</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-danger fw-bold"><i class="bi bi-bug me-2"></i> SQL Injection (Error)</td>
+                    <td class="font-monospace" style="font-size: 0.8rem;">/api/v1/users?id=1'</td>
+                    <td><span class="badge badge-danger font-heading">HIGH</span></td>
+                    <td class="text-muted small">Use parameterized queries or prepared statements.</td>
+                </tr>
+                <tr>
+                    <td class="text-danger fw-bold"><i class="bi bi-bug me-2"></i> SQL Injection (Blind)</td>
+                    <td class="font-monospace" style="font-size: 0.8rem;">/search?q=test</td>
+                    <td><span class="badge badge-danger font-heading">HIGH</span></td>
+                    <td class="text-muted small">Implement input validation and ORM frameworks.</td>
+                </tr>
+                <tr>
+                    <td class="text-warning fw-bold"><i class="bi bi-code-slash me-2"></i> Reflected XSS</td>
+                    <td class="font-monospace" style="font-size: 0.8rem;">/profile?name=&lt;script&gt;</td>
+                    <td><span class="badge badge-warning font-heading">MEDIUM</span></td>
+                    <td class="text-muted small">Context-aware output encoding and CSP headers.</td>
+                </tr>
+                <tr>
+                    <td class="text-muted fw-bold"><i class="bi bi-globe me-2"></i> Exposed Subdomain</td>
+                    <td class="font-monospace" style="font-size: 0.8rem;">dev.example.com</td>
+                    <td><span class="badge badge-success font-heading" style="color:var(--text-muted); border-color:var(--text-muted);">LOW</span></td>
+                    <td class="text-muted small">Restrict access to development environments via VPN.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recommended Actions -->
+<div class="card" style="background-color: rgba(0,255,102,0.05); border-color: rgba(0,255,102,0.2);">
+    <div class="card-header border-bottom-0 pb-0">
+        <h5 class="mb-0 fs-6 text-primary"><i class="bi bi-shield-check me-2"></i> Recommended Actions</h5>
+    </div>
+    <div class="card-body">
+        <ul class="text-muted small mb-0" style="line-height: 1.8;">
+            <li>Immediate remediation of SQL Injection vulnerabilities on <code class="bg-main px-1 rounded text-light">/api/v1/users</code>.</li>
+            <li>Review and sanitize all user inputs reflecting on the <code class="bg-main px-1 rounded text-light">/profile</code> endpoint.</li>
+            <li>Audit exposed development subdomains and implement strict access controls.</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
